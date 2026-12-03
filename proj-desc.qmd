@@ -1,0 +1,28 @@
+---
+title: "proj-description"
+format: html
+editor: visual
+---
+
+## Hidden Markov models for animals movement
+
+$Hidden \ Markov \ models \ with \ two-dimensional \ emissions$
+
+Ecologists record animal locations by GPS at regular intervals. Consecutive locations give a $step \ length$, and consecutive steps give a $turning \ angle$. A hidden behavioral state, such as "foraging" versus "traveling," governs the distribution of both. The. data are GPS tracks of four elk in Canada (Morales et al. 2004), with the distance from each location to water.
+
+#### Starting points
+
+-   Data: \[elk-tracks.csv\] (735 locations from 4 elk; coordinates in km, distance to water in meters)
+-   Script: \[elk-hmm.R\], which computes steps and angles, fits a two-state model with the moveHMM package, and decodes and interprets the states; it ends with a three-state fit as a starting point for one extension
+-   Reading: Handout 6 (the forward algorithm); Michelot, Langrock & Patterson (2016), "moveHMM: and R package for the statistical modelling of animal movement data using hidden Markov models," $Methods \ in \ Ecology \ and \ Evolution \ 7(11), \ and \ the \ package \ guide \ [CRAN]$.
+
+#### Core
+
+-   Explain the model: the hidden chain and the gamma step-length and von Mises turning-angle distributions.
+-   Fit the two-state model and interpret the states: typical step length, persistence of direction, long-run share of time, and expected visit length.
+
+#### Extensions (choose one)
+
+-   Let the transition probabilities depend on distance to water and interpret the effect.
+-   Compare with a three-state model: interpret the states and decide which model you prefer and why.
+-   Fit the model separately to each elk and discuss whether one model for all four is reasonable.
