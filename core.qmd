@@ -1,0 +1,63 @@
+---
+title: "core"
+format: pdf
+editor: visual
+---
+
+## Core
+
+```{r}
+#| label: load data
+#| message: FALSE
+
+library(moveHMM)
+elk <- read.csv("https://tdruiz-stat5710.share.connect.posit.cloud/data/elk-tracks.csv")
+
+# add step length and turning angle
+data <- prepData(elk, type = "UTM", coordNames = c("x", "y"))
+```
+
+### Explain the model
+
+##### Hidden chain:
+
+The hidden chain in this model represents the unobserved states. In this case, it would be the underlying behavioral states of the elk, foraging or traveling, as they are moving between locations.
+
+##### Gamma step-length:
+
+We are specifying a $Gamma$ distribution for step-length. Given that it is time j (REWORD?), an elk's step length follows a $Gamma$ distribution with mean $\mu_j$ and standard deviation $\sigma_j$. A $Gamma$ distribution is chosen since step length must be non-negative. An elk might not move, so we include a point mass at zero to account for the non-zero probability that step length could be 0.
+
+##### von Mises turning-angle distributions:
+
+We specify a $von \ Mises$ distribution for turning angle. This describes how much an elk's direction changes between observed locations, conditioned on the underlying behavioral state. We use the $von \ Mises$ distribution with mean $m_j$ and concentration $\kappa_j$ because it is a continuous probability distribution on the circle and our turning angle data is circular. (REWORD?) The concentration parameter controls how tightly angles cluster around the mean direction $m_j$ and can be between 0 and infinity. A lower $\kappa_j$ value means that angles are more spread out, whereas a larger $\kappa_j$ value means angles cluster closer to the mean $m_j$.
+
+#### Fit the two-state model and interpret the states
+
+```{r}
+#| label: fit two-state model
+
+# given state j: step ~ gamma(mean mu_j, sd sigma_j), plus a point mass at
+# zero for steps of length 0; angle ~ von Mises(mean m_j, concentration kappa_j)
+step_par0  <- c(mu = c(0.1, 1), sigma = c(0.1, 1), zeromass = c(0.01, 0.001))
+angle_par0 <- c(mean = c(pi, 0), kappa = c(1, 1))
+
+m2 <- fitHMM(data = data, nbStates = 2,
+             stepPar0 = step_par0, anglePar0 = angle_par0)
+m2
+```
+
+##### Typical step length
+
+```{r}
+
+```
+
+##### Persistence of direction
+
+```{r}
+m2$mle$anglePar
+```
+
+An elk in state 1 is expected to turn -3 radians, or 171.887 degrees clockwise. State 1 has a relatively low concentration. Coupled with the mean turning angle not close to 0, there is low directional persistence. An elk in state 2 is expected to turn 0.037 radians, or 1.72 degrees counter clockwise. It also has a relatively low concentration, so it has a higher directional persistence.
+
+DIRECTIONAL PERSISTENCE: an elk hass high directional persistence if it continues moving straight ahead (so mean turning angle close to 0 and large concentration).
