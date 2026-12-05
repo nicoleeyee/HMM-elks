@@ -1,0 +1,19 @@
+---
+title: "extension"
+format: html
+editor: visual
+---
+
+## Extension
+
+(delete whichever we don't choose below, I think the first would be cool to do!)
+
+Let the transition probabilities depend on distance to water and interpret the effect.
+
+Compare with a three-state model: interpret the states and decide which model you prefer and why.
+
+Fit the model separately to each elk and discuss whether one model for all four is reasonable.
+
+```{r}
+
+```
