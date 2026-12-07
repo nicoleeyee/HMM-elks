@@ -6,14 +6,34 @@ editor: visual
 
 ## Extension
 
-(delete whichever we don't choose below, I think the first would be cool to do!)
+```{r}
+#| label: load data
+#| message: FALSE
+
+library(moveHMM)
+elk <- read.csv("https://tdruiz-stat5710.share.connect.posit.cloud/data/elk-tracks.csv")
+
+# add step length and turning angle
+data <- prepData(elk, type = "UTM", coordNames = c("x", "y"))
+```
 
 Let the transition probabilities depend on distance to water and interpret the effect.
 
-Compare with a three-state model: interpret the states and decide which model you prefer and why.
-
-Fit the model separately to each elk and discuss whether one model for all four is reasonable.
-
 ```{r}
+# (a) distance to water on the transition probabilities
+
+data$dist_water <- as.numeric(scale(data$dist_water))
+m2w <- fitHMM(data = data, nbStates = 2, stepPar0 = step_par0,
+              anglePar0 = angle_par0, formula = ~ dist_water)
+plotStationary(m2w)
+
+m2w
 
 ```
+
+do we like percent change or multiplicative change?? what are the states in context??
+
+A one meter increase in the distance to water is associated with a 30.67% decrease / multiplicative change of 0.693 in the odds of transitioning from state 1 to state 2.
+
+A one meter increase in the distance to water is associated with a 188.29% increase / multiplicative change of 2.883 in the odds of transitioning from state 2 to state 1.
+
