@@ -19,6 +19,8 @@ data <- prepData(elk, type = "UTM", coordNames = c("x", "y"))
 
 ### Explain the model
 
+We are fitting a hidden markov model to animal movement.
+
 ##### Hidden chain:
 
 The hidden chain in this model represents the unobserved states. In this case, it would be the underlying behavioral states of the elk, foraging or traveling, as they are moving between locations.

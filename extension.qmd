@@ -39,4 +39,3 @@ do we like percent change or multiplicative change?? what are the states in cont
 A one meter increase in the distance to water is associated with a 30.67% decrease / multiplicative change of 0.693 in the odds of transitioning from state 1 to state 2.
 
 A one meter increase in the distance to water is associated with a 188.29% increase / multiplicative change of 2.883 in the odds of transitioning from state 2 to state 1.
-

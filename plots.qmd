@@ -1,0 +1,20 @@
+---
+title: "plots"
+format: pdf
+editor: visual
+---
+
+```{r}
+#| label: load data
+#| message: FALSE
+
+library(moveHMM)
+elk <- read.csv("https://tdruiz-stat5710.share.connect.posit.cloud/data/elk-tracks.csv")
+
+# add step length and turning angle
+data <- prepData(elk, type = "UTM", coordNames = c("x", "y"))
+```
+
+```{r}
+is.moveData(data)
+```
