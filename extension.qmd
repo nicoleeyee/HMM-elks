@@ -22,6 +22,9 @@ Let the transition probabilities depend on distance to water and interpret the e
 ```{r}
 # (a) distance to water on the transition probabilities
 
+step_par0  <- c(mu = c(0.1, 1), sigma = c(0.1, 1), zeromass = c(0.01, 0.001))
+angle_par0 <- c(mean = c(pi, 0), kappa = c(1, 1))
+
 data$dist_water <- as.numeric(scale(data$dist_water))
 m2w <- fitHMM(data = data, nbStates = 2, stepPar0 = step_par0,
               anglePar0 = angle_par0, formula = ~ dist_water)
