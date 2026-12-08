@@ -16,5 +16,60 @@ data <- prepData(elk, type = "UTM", coordNames = c("x", "y"))
 ```
 
 ```{r}
-is.moveData(data)
+#| label: fit two-state model
+
+# given state j: step ~ gamma(mean mu_j, sd sigma_j), plus a point mass at
+# zero for steps of length 0; angle ~ von Mises(mean m_j, concentration kappa_j)
+step_par0  <- c(mu = c(0.1, 1), sigma = c(0.1, 1), zeromass = c(0.01, 0.001))
+angle_par0 <- c(mean = c(pi, 0), kappa = c(1, 1))
+
+m2 <- fitHMM(data = data, nbStates = 2,
+             stepPar0 = step_par0, anglePar0 = angle_par0)
+m2
+```
+
+Plot prob of being in each state for each elk
+
+```{r}
+moveHMM::plotStates(m2)
+```
+
+```{r}
+getPlotData(m2, type = "dist")
+```
+
+```{r}
+plotStationary(m2)
+```
+
+```{r}
+plot(data, type = p)
+plot()
+library(gganimate)
+library(tidyverse)
+
+anim <- data |>
+  filter(ID == "elk-115") |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point()
+
+plot(anim)
+
+data |>
+  group_by(ID) |>
+  mutate(t = row_number()) |>
+  ggplot(aes(x = x, y = y, color = t)) +
+  geom_path() +
+  geom_point() +
+  # scale_color_manual() +
+  theme_bw() +
+  labs(x = "Easting") +
+  facet_wrap(~ID, scales = "free_y")
+```
+
+```{r}
+# most likely state sequence
+states <- viterbi(m2)
+table(states) / length(states)
+plotStates(m2, animals = c("elk-115","elk-163","elk-287","elk-363"), ask = FALSE)
 ```
