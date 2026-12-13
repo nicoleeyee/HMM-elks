@@ -28,14 +28,39 @@ angle_par0 <- c(mean = c(pi, 0), kappa = c(1, 1))
 data$dist_water <- as.numeric(scale(data$dist_water))
 m2w <- fitHMM(data = data, nbStates = 2, stepPar0 = step_par0,
               anglePar0 = angle_par0, formula = ~ dist_water)
-plotStationary(m2w)
 
 m2w
 
 ```
 
-do we like percent change or multiplicative change?? what are the states in context??
+A one meter increase in the distance to water is associated with a multiplicative change of 0.693 in the odds of transitioning from state 1 (foraging) to state 2 (traveling).
 
-A one meter increase in the distance to water is associated with a 30.67% decrease / multiplicative change of 0.693 in the odds of transitioning from state 1 to state 2.
+A one meter increase in the distance to water is associated with a multiplicative change of 2.883 in the odds of transitioning from state 2 (traveling) to state 1 (foraging).
 
-A one meter increase in the distance to water is associated with a 188.29% increase / multiplicative change of 2.883 in the odds of transitioning from state 2 to state 1.
+```{r fig.width=5, fig.height=2.5}
+
+dist_water <- data.frame(dist_water = as.numeric(unlist(data$dist_water)))
+stationary_probs <- stationary(m2w, covs = dist_water)
+
+library(ggplot2)
+
+results <- data.frame(
+  dist_water = dist_water$dist_water,
+  state1 = stationary_probs[, 1],
+  state2 = stationary_probs[, 2]
+)
+
+ggplot(results, aes(x = dist_water)) +
+  geom_line(aes(y = state1, color = "State 1 (foraging)"), linewidth = 1) +
+  geom_line(aes(y = state2, color = "State 2 (traveling)"), linewidth = 1) +
+  labs(x = "Distance from Water (m)",
+       y = "Stationary State Probabilities",
+       color = "State") +
+  scale_y_continuous(limits = c(0, 1)) +
+  scale_color_manual(values = c("darkolivegreen", "darkgoldenrod3")) +
+  theme_minimal() +
+  theme(legend.position = "top") +
+  theme(legend.position = c(0.85, 0.5),
+        legend.background = element_blank())
+
+```
